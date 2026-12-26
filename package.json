@@ -1,0 +1,18 @@
+{
+  "name": "mesh-to-plush-pattern",
+  "version": "1.0.0",
+  "description": "Zero-dependency TypeScript 3D mesh to flat plush sewing pattern unfolder (Surface Nets + ARAP).",
+  "license": "MIT",
+  "type": "module",
+  "main": "src/index.ts",
+  "homepage": "https://almighty.you/plush-pattern-maker",
+  "keywords": [
+    "plush-pattern",
+    "sewing-pattern",
+    "mesh-unfolding",
+    "arap",
+    "3d-to-2d",
+    "surface-nets",
+    "typescript"
+  ]
+}
