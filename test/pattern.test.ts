@@ -25,7 +25,7 @@ test("two edges that are sewn together are equally long, to within 1%", () => {
   assert.ok(sides.size > 5);
   for (const [id, two] of sides) {
     assert.equal(two.length, 2, `seam ${id} has two sides`);
-    if (Math.max(...two) * 300 < 18) continue; // Under 2 cm on a 30 cm toy, the difference is less than a thread.
+    if (Math.max(...two) * 300 < 18) continue; // Under 2 cm on a 30 cm toy, even a few percent is a fraction of a millimetre.
     assert.ok(Math.abs(two[0] - two[1]) / Math.max(...two) < 0.01, `seam ${id}: ${two.join(" and ")}`);
   }
 });
