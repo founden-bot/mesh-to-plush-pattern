@@ -89,4 +89,25 @@ const svg = plushSvg(pattern, { height: 300, allowance: 7, paper: "a4" }, await 
 - [papercraft-unfolder-ts](https://github.com/founden-bot/papercraft-unfolder-ts): the same idea for paper, an STL or OBJ into sheets to cut, fold and glue.
 - [stl-to-laser-layers](https://github.com/founden-bot/stl-to-laser-layers): a model into flat layers for a laser cutter.
 
+## 日本語
+
+**3Dモデルから、ぬいぐるみの型紙を作るプログラムです。** GLB・STL・OBJ を渡すと、実物大の PDF と、カッティングマシン用の SVG、縫う順番と布の量のメモができます。縫い代、合印、縫い目の番号つき。無料、オープンソース（MIT）です。
+
+- イラストや写真から型紙を作る：[almighty.you/ja/plush-pattern-maker](https://almighty.you/ja/plush-pattern-maker)（ぬいぐるみと型紙を見てから 800 円。無料の型紙もあります）
+- この型紙で最後まで縫った人は、まだいません。先に安い布で試してください。
+
+## 한국어
+
+**3D 모델로 인형 도안을 만드는 프로그램입니다.** GLB, STL, OBJ 파일을 넣으면 실물 크기 PDF와 커팅기용 SVG, 바느질 순서가 나옵니다. 시접, 맞춤 표시, 솔기 번호가 들어 있습니다. 무료 오픈소스(MIT)입니다.
+
+- 그림이나 사진으로 도안 만들기: [almighty.you/ko/plush-pattern-maker](https://almighty.you/ko/plush-pattern-maker) (인형과 도안을 먼저 보고 결제, 무료 도안도 있습니다)
+- 이 도안으로 끝까지 꿰매 본 사람은 아직 없습니다. 먼저 싼 천으로 작게 만들어 보세요.
+
+## 繁體中文
+
+**把 3D 模型變成玩偶紙型的程式。** 給它 GLB、STL 或 OBJ，就會得到實際大小的 PDF、切割機用的 SVG，以及縫製順序。縫份、對合記號和縫線編號都已標好。免費、開放原始碼（MIT）。
+
+- 用插畫或照片製作紙型：[almighty.you/zh-tw/plush-pattern-maker](https://almighty.you/zh-tw/plush-pattern-maker)（先看玩偶和紙型再決定付款，也有免費紙型）
+- 目前還沒有人用這些紙型實際縫完一隻。請先用便宜的布做一隻小的試試。
+
 Made by [Almighty](https://almighty.you). The dragon is our own sample model, included so you can try the program. The code is MIT.
