@@ -1,0 +1,24 @@
+dragon, 30 cm tall: 11 pattern pieces (cut each one twice, once mirrored)
+
+WHAT YOU NEED
+- Cloth close to #769627, 60 x 50 cm, for A, B, C, D, E, F, H
+- Cloth close to #f28c2b, 10 x 25 cm, for J, K, L
+- Cloth close to #e8cc92, 10 x 25 cm, for G
+- Fibre filling, about 80 g
+- Cloth with some stretch, such as minky, fleece or short fur. Woven cotton does not stretch and will wrinkle.
+
+SEWING ORDER (do this once for each half)
+Start with piece A.
+1. Sew E to A along seam 1, 5
+2. Sew F to E, A along seam 6, 25
+3. Sew D to A along seam 9
+4. Sew B to D along seam 11
+5. Sew C to D, B along seam 13, 14, 16
+6. Sew H to A, C, B, D along seam 8, 12, 17, 21
+7. Sew G to C, H along seam 18, 31
+8. Sew L to F, E along seam 24, 29
+9. Sew J to E, A along seam 4, 26
+10. Sew K to A, E, J along seam 3, 27, 34
+
+Then join the two halves along seam 2, 7, 10, 15, 19, 20, 22, 23, 28, 30, 32, 33, 35.
+Leave about 5 cm of seam 20 open, turn the toy right side out, fill it and close the gap by hand.

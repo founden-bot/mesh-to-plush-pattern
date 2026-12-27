@@ -1,18 +1,15 @@
 {
   "name": "mesh-to-plush-pattern",
   "version": "1.0.0",
-  "description": "Zero-dependency TypeScript 3D mesh to flat plush sewing pattern unfolder (Surface Nets + ARAP).",
+  "description": "Turn a 3D model (GLB, STL or OBJ) into a sewing pattern for a plush toy: real-size PDF and SVG with seam allowance, match marks, numbered seams and a sewing order. TypeScript, for Node and the browser.",
   "license": "MIT",
   "type": "module",
   "main": "src/index.ts",
+  "bin": { "plush-pattern": "src/cli.ts" },
+  "engines": { "node": ">=22.18" },
+  "scripts": { "test": "node --test" },
+  "dependencies": { "@gltf-transform/core": "^4.5.1", "@gltf-transform/extensions": "^4.5.1", "manifold-3d": "^4.0.0", "sharp": "^0.35.6" },
   "homepage": "https://almighty.you/plush-pattern-maker",
-  "keywords": [
-    "plush-pattern",
-    "sewing-pattern",
-    "mesh-unfolding",
-    "arap",
-    "3d-to-2d",
-    "surface-nets",
-    "typescript"
-  ]
+  "repository": { "type": "git", "url": "git+https://github.com/founden-bot/mesh-to-plush-pattern.git" },
+  "keywords": ["plush", "sewing-pattern", "plushie", "stuffed-animal", "mesh-unfolding", "arap", "glb", "stl", "svg", "pdf", "cricut", "typescript"]
 }

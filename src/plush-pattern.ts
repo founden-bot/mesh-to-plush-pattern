@@ -12,7 +12,7 @@
  * stretch and its seam difference is read off the finished pieces.
  */
 
-import { relax, surfaceNets, keepPieces } from "./surface-nets";
+import { relax, surfaceNets, keepPieces } from "./surface-nets.ts";
 
 /** How far a piece may stretch when it is laid flat (root mean square), by how many pieces the maker wants. Fleece and minky give 10 to 20%. */
 export const PIECE_LEVELS = { few: 0.12, colours: 0.095 } as const;

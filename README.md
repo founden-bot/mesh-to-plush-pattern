@@ -1,45 +1,92 @@
-# mesh-to-plush-pattern
+# 3D model to plush sewing pattern
 
-Zero-dependency TypeScript engine that converts a 3D triangle mesh into flat, sewable **plush toy pattern pieces** with numbered mating seams, match marks (notches), fur/pile direction arrows, and measured edge-length accuracy (< 1% seam gap).
+Turns a 3D model (GLB, STL or OBJ) into a sewing pattern for a stuffed toy: real-size sheets to print, with seam allowance, match marks, numbered seams and a sewing order. Free and open source (MIT), written in TypeScript. It runs on your own computer with Node, or inside a web page. Nothing is uploaded.
 
-Try it live in your browser from any photo, child's drawing, or original character (includes 4 free downloadable PDF + Cricut SVG sample patterns, no account required):
+![A plush baby dragon with its seams drawn on, seen from three sides, and the eleven flat pieces it is sewn from](examples/dragon.jpg)
 
-- **English:** [Almighty Plush Pattern Maker](https://almighty.you/plush-pattern-maker)
-- **日本語:** [ぬいぐるみ型紙作成 (推しぬい・ペット)](https://almighty.you/ja/plush-pattern-maker)
-- **한국어:** [솜인형·봉제인형 도안 만들기](https://almighty.you/ko/plush-pattern-maker)
-- **繁體中文:** [棉花娃・玩偶版型製作](https://almighty.you/zh-tw/plush-pattern-maker)
+The picture shows [`examples/dragon.glb`](examples/dragon.glb) and what this program made of it: 11 pieces, each cut twice (once mirrored), on 5 sheets of A4, for a dragon 30 cm tall. See the [PDF](examples/dragon.pdf), the [SVG](examples/dragon.svg) and the [sewing order](examples/dragon-sewing.txt).
 
-## How the 4-stage pipeline works
+## Use it without installing anything
 
-1. **Voxel Surface Nets softening (`surface-nets.ts`):** Converts an arbitrary 3D mesh into a watertight, stuffed-cloth silhouette suitable for sewing, removing thin spikes and self-intersections.
-2. **Bilateral symmetry mirroring (`plush-pattern.ts`):** Detects left/right symmetry so mirrored halves share one set of pattern pieces (`x2`), halving cut count and creating one clean center closing seam.
-3. **Stretch-bounded patch merging:** Seeds normal-aligned patches and greedily merges neighbors only while real measured 2D root-mean-square stretch stays inside fabric tolerance (`few`: 12% for minky/fleece, `colours`: 9.5% for multi-color seams).
-4. **ARAP rigid flattening (Liu et al. 2008):** Flattens every patch with iterative local-global As-Rigid-As-Possible optimization, then smooths shared seam polylines and verifies that mating seam edges match in length (typically < 1% discrepancy).
+**[The plush pattern maker](https://almighty.you/plush-pattern-maker)** starts from a photo, a drawing or a character, makes the 3D toy and its pattern, and shows you both first. It costs $5, and only if you keep it. Four finished patterns are free to download there. Also in [日本語](https://almighty.you/ja/plush-pattern-maker), [한국어](https://almighty.you/ko/plush-pattern-maker) and [繁體中文](https://almighty.you/zh-tw/plush-pattern-maker).
 
-## Quick start
+## Use it on your computer
 
-```ts
-import { buildPlushPattern } from "./src";
+You need [Node](https://nodejs.org) 22.18 or newer.
 
-const pattern = buildPlushPattern(positionsFloat32, indicesUint32, {
-  level: "few", // "few" (12% stretch) or "colours" (9.5% stretch)
-  colourAt: (x, y, z) => [210, 145, 95],
-});
-
-console.log({
-  pieces: pattern.pieces.length,
-  mirrored: pattern.mirrored,
-  maxSeamGapPct: (pattern.seamGap * 100).toFixed(2),
-  rmsStretchPct: (pattern.stretch * 100).toFixed(2),
-});
+```sh
+git clone https://github.com/founden-bot/mesh-to-plush-pattern
+cd mesh-to-plush-pattern
+npm install
+node src/cli.ts examples/dragon.glb --front x --out my-dragon
 ```
 
-## Related browser tools from Almighty
+You get four files:
 
-- [Character Turnaround Sheet (Front, Side, Back) + Rigged 3D](https://almighty.you/character-turnaround-sheet)
-- [3D Chibi Maker](https://almighty.you/chibi-maker)
-- [Free 3D Format Converters & Auto-Rigger](https://almighty.you/tools)
+| File | What it is for |
+| --- | --- |
+| `dragon.pdf` | Real-size sheets to print at 100% |
+| `dragon.svg` | The same shapes for a cutting machine (Cricut, Silhouette) |
+| `dragon-sewing.txt` | How much cloth of which colour, and what to sew first |
+| `dragon-seams.jpg` | The finished toy with its seams drawn on |
 
-## License
+Options:
 
-MIT
+| Option | Values | Without it |
+| --- | --- | --- |
+| `--height` | height of the finished toy, 10 to 100 cm | 30 |
+| `--pieces` | `colours` keeps the model's colours apart, `few` has larger pieces | `colours` |
+| `--allowance` | seam allowance, 0 to 20 mm | 7 |
+| `--paper` | `a4`, `letter` | `a4` |
+| `--front` | which way the toy looks in the model's file: `z`, `-z`, `x`, `-x` | `z` |
+| `--up` | `y` or `z`: which way is up in the file | `z` for STL, `y` for GLB and OBJ |
+| `--colour` | one colour for the whole toy, such as `d2915f` | the model's own |
+
+If the program says the left and right half do not match, the toy is probably facing another way. Try another `--front`.
+
+## Read the sheets
+
+- **Solid line:** cut here. The seam allowance is already in it.
+- **Dashed line:** sew here.
+- **Black number on an edge:** sew it to the edge with the same number.
+- **Red number:** a middle seam, where the two halves of the toy meet. Sew these last.
+- **Short line across an edge:** match it to the same mark on the other piece.
+- **Arrow:** the way fur should lie, down on the toy.
+- **Letter:** the name of the piece, used in the sewing order. `x2` means: cut it twice, once mirrored.
+- **20 mm bar at the top:** measure it after printing. If it is not 20 mm, your printer scaled the page.
+
+## Use it in your own program
+
+```ts
+import { readFileSync } from "node:fs";
+import { makeGrow, openModel, plushPattern, plushSvg } from "./src/index.ts";
+
+const model = await openModel(readFileSync("toy.glb"), "toy.glb", { front: "z" });
+const pattern = plushPattern(model.points, model.triangles, "colours", model.colourAt);
+const svg = plushSvg(pattern, { height: 300, allowance: 7, paper: "a4" }, await makeGrow());
+```
+
+`plushPattern` needs only points, triangles and a function that says the colour at a place, so it also works in a browser with a three.js or Babylon.js mesh. It has no dependencies of its own. The files that read models and draw the picture (`read-model.ts`, `picture.ts`, `cli.ts`) need Node.
+
+## How it works
+
+1. **Soften.** The model is rebuilt as one closed, rounded shape, the way stuffed cloth would sit. Thin spikes go.
+2. **Mirror.** If the left and right half match, only one half is worked out, and each piece is cut twice.
+3. **Divide.** The surface starts as many small patches. Neighbours are joined for as long as the joined piece can still be laid flat without stretching the cloth too far, and, with `colours`, for as long as they have the same colour.
+4. **Flatten.** Each piece is laid flat with as little stretch as possible (as-rigid-as-possible flattening, after [Liu and others, 2008](https://doi.org/10.1111/j.1467-8659.2008.01290.x)). Then both sides of every seam are made equally long.
+5. **Lay out.** Pieces get their seam allowance, marks and numbers, and are placed on the paper.
+
+## What it does not do
+
+- **Nobody has sewn one of these patterns yet, as far as we know.** The tests check the geometry: both sides of a seam are equally long, every piece is in the sewing order, the seam allowance has the width you asked for. Sew a small one in cheap cloth first. If you do, please open an issue and tell us how it went.
+- It needs cloth that stretches, such as minky, fleece or short fur. Woven cotton will wrinkle.
+- It makes stuffed toys, not clothes for dolls.
+- Eyes, mouths and small markings are not separate pieces. The PDF shows where they go, for you to embroider or glue.
+- You cannot move the seams by hand.
+
+## Related
+
+- [papercraft-unfolder-ts](https://github.com/founden-bot/papercraft-unfolder-ts): the same idea for paper, an STL or OBJ into sheets to cut, fold and glue.
+- [stl-to-laser-layers](https://github.com/founden-bot/stl-to-laser-layers): a model into flat layers for a laser cutter.
+
+Made by [Almighty](https://almighty.you). The dragon is our own sample model, included so you can try the program. The code is MIT.

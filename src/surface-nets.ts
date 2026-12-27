@@ -11,7 +11,8 @@ export interface NetMesh { positions: Float32Array<ArrayBuffer>; indices: Uint32
 /** A list of numbers that grows without the garbage of a plain array. */
 class Growing<A extends Float64Array | Uint32Array> {
   length = 0;
-  constructor(public data: A) {}
+  data: A;
+  constructor(data: A) { this.data = data; }
   room(n: number) {
     if (this.length + n <= this.data.length) return;
     const more = new (this.data.constructor as new (n: number) => A)(Math.ceil(this.data.length * 1.7) + n);
