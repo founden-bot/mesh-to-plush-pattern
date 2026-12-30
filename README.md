@@ -1,5 +1,8 @@
 # 3D model to plush sewing pattern
 
+**English** | [日本語](README.ja.md) | [繁體中文](README.zh-TW.md)
+
+
 Turns a 3D model (GLB, STL or OBJ) into a sewing pattern for a stuffed toy: real-size sheets to print, with seam allowance, match marks, numbered seams and a sewing order. Free and open source (MIT), written in TypeScript. It runs on your own computer with Node, or inside a web page. Nothing is uploaded.
 
 ![A plush baby dragon with its seams drawn on, seen from three sides, and the eleven flat pieces it is sewn from](examples/dragon.jpg)
