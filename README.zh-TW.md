@@ -1,9 +1,11 @@
-# 3D 模型自動展開絨毛玩偶 / 棉花娃紙型（PDF / SVG・繁體中文指南）
+# mesh-to-plush-pattern（繁體中文指南）
 
-將 GLB、STL、OBJ、VRM 等 3D 模型展開為 1:1 A4 可列印縫份紙型（PDF / SVG）的 MIT 開源工具。
+[English](README.md) | [日本語](README.ja.md) | **繁體中文**
 
-## 免安裝瀏覽器繁體中文工具（檔案不上傳伺服器）
-- [絨毛玩偶 / 娃體紙型展開工具（免費）](https://almighty.you/zh-tw/plush-pattern-maker)
-- [紙模型展開圖製作工具](https://almighty.you/zh-tw/papercraft-maker)
-- [單張立繪生成 3D 角色模型（先免費 3D 預覽，NT$160 下載）](https://almighty.you/zh-tw/image-to-vrm)
-- [Unlimited 通行證與新台幣點數包（NT$33 起・買斷）](https://almighty.you/zh-tw/unlimited)
+將 3D 模型展開為附編號縫線與縫份的絨毛娃娃紙型（PDF / SVG）的開源函式庫。
+
+## 線上製作娃娃紙型與 3D 角色
+
+- **從角色插畫或寵物照片生成娃娃紙型:** [Plush Pattern Maker](https://almighty.you/plush-pattern-maker)
+- **用同一張圖 3 分鐘生成 VRM / MMD 3D 角色（先看成品再決定是否購買）:** [圖片轉 VRM 虛擬角色](https://almighty.you/zh-tw/image-to-vrm) / [圖片轉 MMD 模型](https://almighty.you/zh-tw/image-to-mmd-model)
+- **開發者完整 3D REST API:** [API 文件](https://almighty.you/docs/api) / [建立 API 金鑰](https://almighty.you/app/api)
