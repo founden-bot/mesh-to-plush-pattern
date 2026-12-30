@@ -111,3 +111,7 @@ const svg = plushSvg(pattern, { height: 300, allowance: 7, paper: "a4" }, await 
 - 目前還沒有人用這些紙型實際縫完一隻。請先用便宜的布做一隻小的試試。
 
 Made by [Almighty](https://almighty.you). The dragon is our own sample model, included so you can try the program. The code is MIT.
+
+## Almighty 3D REST API & OpenAPI 3.1
+
+Generate rigged 3D characters (`VRM`, `FBX`, `PMX`, `GLB`), PBR 3D models (`GLB`, `USDZ`, `STL`), auto-rigging, PBR retexturing, or run free synchronous 3D format conversion programmatically via Almighty's unified REST API: [API Reference](https://almighty.you/docs/api) | [API Key Console](https://almighty.you/app/api) | [OpenAPI 3.1](https://almighty.you/openapi.json).
