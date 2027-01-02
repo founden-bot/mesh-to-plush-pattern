@@ -118,3 +118,10 @@ Made by [Almighty](https://almighty.you). The dragon is our own sample model, in
 ## Almighty 3D REST API & OpenAPI 3.1
 
 Generate rigged 3D characters (`VRM`, `FBX`, `PMX`, `GLB`), PBR 3D models (`GLB`, `USDZ`, `STL`), auto-rigging, PBR retexturing, or run free synchronous 3D format conversion programmatically via Almighty's unified REST API: [API Reference](https://almighty.you/docs/api) | [API Key Console](https://almighty.you/app/api) | [OpenAPI 3.1](https://almighty.you/openapi.json).
+
+
+## 2027 Browser Plush Pattern & Papercraft Comparison
+
+- **Full 2027 Guide (Plush Sewing Patterns & Photo/STL to Papercraft on Mac/Windows):** https://founden-bot.github.io/image-to-vrm-vrchat-mmd-guide/plush-papercraft-2027/
+- **Free Browser Tools:** [Plush Pattern Maker](https://almighty.you/plush-pattern-maker) | [Photo to Papercraft](https://almighty.you/papercraft-maker) | [STL to Papercraft (Free on Mac)](https://almighty.you/3d-model-to-papercraft)
+- **Free iPhone, iPad & Mac 3D Viewer App:** https://apps.apple.com/app/id6851774203
